@@ -7,15 +7,20 @@ import styles from './Header.module.css'
 
 interface HeaderProps {
   description: AppData['description']
+  homeHref?: string
   name: AppData['name']
 }
 
-export const Header = ({ description, name }: HeaderProps) => (
+export const Header = ({ description, homeHref, name }: HeaderProps) => (
   <header className={styles.header}>
     <h1 className={styles.headerTitle}>
-      <Link href='/'>
+      {homeHref ? (
+        <Link href={homeHref}>
+          <DotName text={name} variant='block' />
+        </Link>
+      ) : (
         <DotName text={name} variant='block' />
-      </Link>
+      )}
     </h1>
     <p className={styles.headerText}>
       <DotName text={description} />
