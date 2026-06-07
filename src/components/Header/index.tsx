@@ -1,4 +1,5 @@
 import { DotName } from 'components'
+import Link from 'next/link'
 
 import type { AppData } from 'types'
 
@@ -12,7 +13,9 @@ interface HeaderProps {
 export const Header = ({ description, name }: HeaderProps) => (
   <header className={styles.header}>
     <h1 className={styles.headerTitle}>
-      <DotName text={name} variant='block' />
+      <Link href='/'>
+        <DotName text={name} variant='block' />
+      </Link>
     </h1>
     <p className={styles.headerText}>
       <DotName text={description} />
