@@ -1,4 +1,5 @@
 export { Backdrop } from './Backdrop'
+export { BackgroundGradient } from './BackgroundGradient'
 export { DotName } from './DotName'
 export { Header } from './Header'
 export { HomePage } from './HomePage'

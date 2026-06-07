@@ -1,0 +1,62 @@
+.wrapper {
+  --content-blend: overlay;
+  --hue: var(--hue-seed, 217deg);
+
+  animation: var(--animate-bg-init);
+  background-attachment: fixed;
+  background-image: linear-gradient(
+    -45deg,
+    hsl(calc(var(--hue) + 0deg) 80% 65% / 25%),
+    hsl(calc(var(--hue) + 55deg) 80% 65% / 25%),
+    hsl(calc(var(--hue) + 120deg) 80% 65% / 25%),
+    hsl(calc(var(--hue) + 200deg) 80% 65% / 25%)
+  );
+  background-size: 600%;
+  display: flex;
+  min-height: 100%;
+  overflow-x: clip;
+  padding: calc(var(--spacing) * 6);
+  position: relative;
+  transform: translateZ(0);
+  will-change: background-position;
+
+  &::before {
+    background-image:
+      radial-gradient(
+        circle at 20% 80%,
+        hsl(calc(var(--hue) + 280deg) 80% 65% / 25%) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        circle at 80% 20%,
+        hsl(calc(var(--hue) + 330deg) 80% 65% / 25%) 0%,
+        transparent 50%
+      );
+    content: '';
+    inset: 0;
+    mix-blend-mode: soft-light;
+    position: absolute;
+  }
+
+  @media (width >= 48rem) {
+    padding-inline: calc(var(--spacing) * 8);
+  }
+}
+
+/* A poster background replaces the gradient and the text blend. */
+.wrapper:has([data-bg]:not([data-bg='current'])) {
+  --content-blend: normal;
+
+  animation: none;
+  background-image: none;
+
+  &::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    animation: none;
+  }
+}
