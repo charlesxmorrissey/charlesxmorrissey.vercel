@@ -194,7 +194,7 @@ Repo-local patterns graduated from the knowledge base. Entries carry provenance.
 - After bumping a direct dep in a repo with a resolutions/overrides block, grep
   that block for the same package and verify with yarn why/npm ls — a stale pin
   silently wins over package.json, so the bump changes nothing at install time
-  <!-- akt: resolutions-pin-shadows-direct-dep-bump | 5 hits | charlesxmorrissey.vercel/2026-08-14-dependabot-51-alert-sweep-stale-resolutions-pins-were-downgrading-direct-deps, charlesxmorrissey.vercel/2026-10-24-dependabot-8-alert-sweep-vite-8-2-4-root-vite-7-3-7-and-markdown-it-14-3-3-in-studio -->
+  <!-- akt: resolutions-pin-shadows-direct-dep-bump | 6 hits | charlesxmorrissey.vercel/2026-08-14-dependabot-51-alert-sweep-stale-resolutions-pins-were-downgrading-direct-deps, charlesxmorrissey.vercel/2026-10-24-dependabot-8-alert-sweep-vite-8-2-4-root-vite-7-3-7-and-markdown-it-14-3-3-in-studio -->
 - A Yarn resolutions key with a range (pkg@^5.0.2) only rewrites dependencies
   declared with exactly that range — other descriptors (^5.0.8) keep their old
   lock entry after install, so a 'bumped' pin can leave the vulnerable copy in
