@@ -15,7 +15,7 @@
     "lint:ts": "tsc --project tsconfig.json",
     "lint": "eslint . && yarn lint:ts && yarn lint:styles",
     "prepare": "husky",
-    "serve": "yarn build && npx --no serve@latest out",
+    "serve": "yarn build && yarn dlx serve@14.2.8 out",
     "start": "next start",
     "test:coverage": "vitest --coverage",
     "test:watch": "vitest watch",
