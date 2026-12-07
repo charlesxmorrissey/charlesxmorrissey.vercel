@@ -1,18 +1,21 @@
 # Charles X. Morrissey
 
-Personal site — a single-page [Next.js 16](https://nextjs.org/) app compiled to
-a **static export** (`output: 'export'`), with content managed in
-[Sanity](https://www.sanity.io/). Content is fetched at **build time** and baked
-into static HTML; there is no server at runtime.
+This repository holds a personal site. The site is a single-page
+[Next.js 16](https://nextjs.org/) app compiled to a static export
+(`output: 'export'`). [Sanity](https://www.sanity.io/) holds the content. The
+build fetches the content and writes it into static HTML. There is no server at
+runtime.
 
-- **Live site:** https://charles-x.com
-- **Content Studio:** https://charlesxmorrissey-site.sanity.studio/
+- Live site: https://charles-x.com
+- Content Studio: https://charlesxmorrissey-site.sanity.studio/
 
 ## Requirements
 
-- **Node 24** — run `nvm use` (version pinned in `.nvmrc`).
-- **Yarn 4** — managed via Corepack (`packageManager` in `package.json`). The
-  Sanity Studio in `studio/` is a separate, npm-managed package (see below).
+- Node 24. Run `nvm use` to select the version pinned in `.nvmrc`.
+- Yarn 4. Corepack installs the version named in `packageManager` in
+  `package.json`.
+
+The Sanity Studio in `studio/` is a separate package that uses npm.
 
 ## Getting started
 
@@ -24,35 +27,37 @@ yarn dev       # dev server on http://localhost:3000
 
 ### Environment
 
-Content is read from Sanity using two **public** build-time variables:
+The build reads content from Sanity with two public variables:
 
 ```bash
 NEXT_PUBLIC_SANITY_PROJECT_ID=g1wgihy2
 NEXT_PUBLIC_SANITY_DATASET=production
 ```
 
-Copy `.env.example` to `.env.local` and fill these in (or run
-`vercel env pull .env.local` if you have the Vercel CLI linked). **Without**
-them, the site falls back to the in-repo content in `src/constant/index.ts`, so
-it still builds and runs offline.
+Copy `.env.example` to `.env.local` and fill in these variables. If the Vercel
+CLI is linked to the project, you can run `vercel env pull .env.local` instead.
+If the variables are absent, the site uses the content in
+`src/constant/index.ts`, and it still builds and runs offline.
 
 ## How content works
 
-Site content (name, title, description, social links) lives in a `siteSettings`
-singleton in Sanity, **not** in code. The flow:
+Site content (name, title, description, social links) is in a `siteSettings`
+document in Sanity. The content is not in the code. To change the content, do
+these steps:
 
-1. Edit content in the Studio (hosted URL above, or run it locally — see below).
-2. Click **Publish** — the site only reads _published_ content.
-3. **Redeploy** so the static export rebuilds with the new content. (Content
-   edits do not appear until a rebuild — there is no ISR under static export.)
+1. Edit the content in the Studio. Use the hosted URL above, or run the Studio
+   locally.
+2. Click Publish. The site reads only published content.
+3. Redeploy the site. A static export has no live updates, and thus an edit
+   appears only after a new build.
 
-Icons and layout stay in code; the CMS only owns the text and links. See
+Icons and layout stay in code. The CMS holds only the text and the links. See
 `.claude/CLAUDE.md` for the full architecture.
 
 ## Running the Studio locally
 
-The Studio is a standalone package in `studio/` (its own dependencies, deployed
-independently of the site):
+The Studio is a standalone package in `studio/`. It has its own dependencies,
+and you deploy it separately from the site.
 
 ```bash
 npm --prefix studio install      # first time only
@@ -77,7 +82,7 @@ Fix failures rather than bypassing the hook.
 
 ## Deployment
 
-Hosted on [Vercel](https://vercel.com). The **production branch is `main`**;
-pushing/merging to `main` deploys https://charles-x.com. `develop` builds
-preview deployments. The `NEXT_PUBLIC_SANITY_*` variables are configured in the
-Vercel project for all environments.
+[Vercel](https://vercel.com) hosts the site. The production branch is `main`. A
+merge to `main` deploys https://charles-x.com. Every other branch builds a
+preview deployment. The Vercel project sets the `NEXT_PUBLIC_SANITY_*` variables
+for all environments.
