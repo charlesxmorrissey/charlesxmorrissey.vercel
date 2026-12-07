@@ -78,6 +78,6 @@ Fix failures rather than bypassing the hook.
 ## Deployment
 
 Hosted on [Vercel](https://vercel.com). The **production branch is `main`**;
-pushing/merging to `main` deploys https://charles-x.com. `develop` builds
-preview deployments. The `NEXT_PUBLIC_SANITY_*` variables are configured in the
-Vercel project for all environments.
+pushing/merging to `main` deploys https://charles-x.com. Every other branch
+builds a preview deployment. The `NEXT_PUBLIC_SANITY_*` variables are configured
+in the Vercel project for all environments.
