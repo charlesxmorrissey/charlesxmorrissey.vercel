@@ -1,6 +1,6 @@
 .content {
   max-width: var(--container-lg);
-  mix-blend-mode: overlay;
+  mix-blend-mode: var(--content-blend, overlay);
   position: relative;
 }
 

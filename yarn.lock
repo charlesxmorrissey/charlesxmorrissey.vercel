@@ -3361,6 +3361,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/js-yaml@npm:^4.0.9":
+  version: 4.0.9
+  resolution: "@types/js-yaml@npm:4.0.9"
+  checksum: 10c0/24de857aa8d61526bbfbbaa383aa538283ad17363fcd5bb5148e2c7f604547db36646440e739d78241ed008702a8920665d1add5618687b6743858fae00da211
+  languageName: node
+  linkType: hard
+
 "@types/json-schema@npm:^7.0.15, @types/json-schema@npm:^7.0.9":
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
@@ -4677,6 +4684,7 @@ __metadata:
     "@testing-library/react": "npm:^16.3.3"
     "@testing-library/user-event": "npm:^14.6.15"
     "@types/identity-obj-proxy": "npm:^3.0.2"
+    "@types/js-yaml": "npm:^4.0.9"
     "@types/node": "npm:^26.6.12"
     "@types/react": "npm:^19.3.3"
     "@types/react-dom": "npm:^19.3.0"
@@ -4704,6 +4712,7 @@ __metadata:
     husky: "npm:^9.1.7"
     identity-obj-proxy: "npm:^3.0.0"
     jiti: "npm:^2.7.0"
+    js-yaml: "npm:^4.3.2"
     jsdom: "npm:^31.1.0"
     lint-staged: "npm:^17.7.0"
     next: "npm:^16.5.1"
