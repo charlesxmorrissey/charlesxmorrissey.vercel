@@ -25,6 +25,8 @@ export default defineConfig({
       reporter: ['html', 'json', 'text'],
     },
     environment: 'jsdom',
+    /* jsdom makes Node print an ExperimentalWarning in every worker. */
+    execArgv: ['--disable-warning=ExperimentalWarning'],
     globals: true,
     setupFiles: './vitest-setup.ts',
     watch: false,
