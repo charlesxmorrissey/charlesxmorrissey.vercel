@@ -182,6 +182,21 @@ wontfix. See `docs/agents/triage-labels.md`.
 Single-context: one `CONTEXT.md` + `docs/adr/` at the repo root. See
 `docs/agents/domain.md`.
 
+## Resume extras
+
+The `/resume` command runs these steps at the start of a session.
+
+1. Count the open Dependabot alerts on this repo:
+   `gh api "repos/{owner}/{repo}/dependabot/alerts?state=open&per_page=100"`. In
+   the report, give the count. For each alert, name the package, the lockfile
+   (`yarn.lock` or `studio/package-lock.json`) and the fix version. If the count
+   is 0, say so in one line. If the call fails, say that in the report and
+   continue.
+2. If the fix version is inside the range that the lockfile already uses, offer
+   to fix the alert with `yarn up -R <pkg>` (in `studio/`:
+   `npm --prefix studio update <pkg>`). Add a `resolutions` or `overrides` pin
+   only when the fix version is outside that range.
+
 ## Learned rules
 
 Repo-local patterns graduated from the knowledge base. Entries carry provenance.
