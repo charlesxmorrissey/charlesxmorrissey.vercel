@@ -3,6 +3,7 @@ import { render } from '@testing-library/react'
 import { Backdrop } from '../'
 
 const OPTIONS = ['current', 'smoke']
+const SCRIPT_TAG_WARNING = 'Encountered a script tag while rendering'
 
 /* Run the inline pick script the way a browser does while it parses HTML. */
 const runPickScript = (source: string) => {
@@ -24,7 +25,19 @@ describe('Backdrop', () => {
     return container.querySelector('script')?.innerHTML ?? ''
   }
 
+  /* React warns that a client render does not run the pick script. */
+  beforeEach(() => {
+    const consoleError = console.error
+
+    vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+      if (!String(args[0]).startsWith(SCRIPT_TAG_WARNING)) {
+        consoleError(...args)
+      }
+    })
+  })
+
   afterEach(() => {
+    vi.restoreAllMocks()
     window.history.replaceState(null, '', '/')
     document.body.innerHTML = ''
   })

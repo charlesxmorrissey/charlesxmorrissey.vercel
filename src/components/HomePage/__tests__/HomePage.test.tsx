@@ -4,8 +4,18 @@ import * as utils from 'utils'
 
 import { HomePage } from '../'
 
+const SCRIPT_TAG_WARNING = 'Encountered a script tag while rendering'
+
 describe('HomePage', () => {
+  /* React warns that a client render does not run the Backdrop script. */
   beforeEach(() => {
+    const consoleError = console.error
+
+    vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+      if (!String(args[0]).startsWith(SCRIPT_TAG_WARNING)) {
+        consoleError(...args)
+      }
+    })
     vi.spyOn(utils, 'setBackgroundHue').mockImplementation(() => {})
   })
 
